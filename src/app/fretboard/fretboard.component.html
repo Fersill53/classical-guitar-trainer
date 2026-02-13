@@ -1,0 +1,12 @@
+<div class="fretboard">
+  <div class="string-row" *ngFor="let string of strings">
+    <div
+      class="fret"
+      *ngFor="let fret of frets"
+      [ngClass]="{ highlight: isHighlighted(string, fret) }"
+      (click)="select(string, fret)"
+    >
+      <span class="fret-number" *ngIf="string === 6">{{ fret }}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.fretboard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.string-row {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  height: 40px;
+  align-items: center;
+}
+
+.fret {
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+}
+
+.fret-number {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.highlight {
+  background: #ffeb3b !important;
+  border-color: #fbc02d;
+}

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SongEditor } from './song-editor';
+import { SongEditorComponent } from './song-editor';
 
 describe('SongEditor', () => {
-  let component: SongEditor;
-  let fixture: ComponentFixture<SongEditor>;
+  let component: SongEditorComponent;
+  let fixture: ComponentFixture<SongEditorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SongEditor]
+      imports: [SongEditorComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SongEditor);
+    fixture = TestBed.createComponent(SongEditorComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

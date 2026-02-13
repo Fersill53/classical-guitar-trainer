@@ -1,0 +1,29 @@
+<mat-sidenav-container class="container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-toolbar color="primary" class="sidenav-header">
+      Menu
+    </mat-toolbar>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/songs">
+        <mat-icon>library_music</mat-icon>
+        <span>Songs</span>
+      </a>
+
+      <a mat-list-item routerLink="/fretboard">
+        <mat-icon>grid_on</mat-icon>
+        <span>Fretboard</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="topbar">
+      Classical Guitar Trainer
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './song-viewer.html',
   styleUrl: './song-viewer.scss',
 })
-export class SongViewer {
+export class SongViewerComponent {
 
 }
