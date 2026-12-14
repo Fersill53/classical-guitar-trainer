@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SongViewer } from './song-viewer';
+import { SongViewerComponent } from './song-viewer';
 
-describe('SongViewer', () => {
-  let component: SongViewer;
-  let fixture: ComponentFixture<SongViewer>;
+describe('SongViewerComponent', () => {
+  let component: SongViewerComponent;
+  let fixture: ComponentFixture<SongViewerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SongViewer]
+      imports: [SongViewerComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SongViewer);
+    fixture = TestBed.createComponent(SongViewerComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

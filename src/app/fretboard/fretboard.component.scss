@@ -6,9 +6,13 @@
 
 .string-row {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
+  grid-template-columns: 24px repeat(13, 1fr);
   height: 40px;
-  align-items: center;
+}
+
+.string-label {
+  align-self: center;
+  font-weight: 500;
 }
 
 .fret {

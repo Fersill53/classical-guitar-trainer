@@ -1,0 +1,113 @@
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1 1 240px;
+  }
+}
+
+.fretboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px; // leaves room for the fret numbers
+}
+
+.section {
+  margin: 16px 0;
+  padding: 16px;
+  border: 2px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  cursor: pointer;
+
+  &.active {
+    border-color: var(--mat-sys-primary);
+  }
+}
+
+app-fretboard + .section {
+  margin-top: 24px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 128px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-small);
+  cursor: default;
+}
+
+.note-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.handle {
+  cursor: grab;
+}
+
+.note-name {
+  font: var(--mat-sys-title-medium);
+}
+
+button.note-name {
+  text-decoration: underline dotted;
+}
+
+.remove {
+  display: flex;
+  margin-left: auto;
+}
+
+.empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}

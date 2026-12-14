@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FretboardPage } from './fretboard-page.component';
+import { FretboardPageComponent } from './fretboard-page.component';
 
-describe('FretboardPage', () => {
-  let component: FretboardPage;
-  let fixture: ComponentFixture<FretboardPage>;
+describe('FretboardPageComponent', () => {
+  let component: FretboardPageComponent;
+  let fixture: ComponentFixture<FretboardPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FretboardPage]
+      imports: [FretboardPageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FretboardPage);
+    fixture = TestBed.createComponent(FretboardPageComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

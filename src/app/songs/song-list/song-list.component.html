@@ -1,4 +1,10 @@
-<h1>My Songs</h1>
+<div class="page-header">
+  <h1>My Songs</h1>
+  <a mat-flat-button routerLink="/songs/new">
+    <mat-icon>add</mat-icon>
+    New song
+  </a>
+</div>
 
 <div *ngIf="songs.length === 0" class="empty">
   <p>No songs found.</p>
@@ -14,6 +20,11 @@
         <mat-icon>music_note</mat-icon>
         Open
       </button>
+
+      <a mat-button [routerLink]="['/songs', song.id, 'edit']">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </a>
 
       <button mat-button color="warn" (click)="deleteSong(song)">
         <mat-icon>delete</mat-icon>

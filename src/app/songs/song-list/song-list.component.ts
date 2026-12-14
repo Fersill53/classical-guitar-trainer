@@ -35,7 +35,7 @@ export class SongListComponent {
   }
 
   openSong(song: Song) {
-    this.router.navigate(['/songs, song.id']);
+    this.router.navigate(['/songs', song.id]);
   }
 
   deleteSong( song: Song) {

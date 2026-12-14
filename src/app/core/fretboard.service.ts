@@ -1,31 +1,36 @@
 import { Injectable } from '@angular/core';
 
+export type Accidental = 'sharp' | 'flat';
+
 @Injectable({ providedIn: 'root' })
 export class FretboardService {
-  // Standard tuning: string 6 → 1
-  private tuning = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
+  // Standard tuning: string 1 (high E) → 6 (low E)
+  private tuning = ['E4', 'B3', 'G3', 'D3', 'A2', 'E2'];
 
-  private chromatic = [
-    'C', 'C#', 'D', 'D#', 'E',
-    'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'
-  ];
+  private noteNames: Record<Accidental, string[]> = {
+    sharp: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
+    flat: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
+  };
 
-  getNoteAt(stringNumber: number, fret: number): string {
-    const openNote = this.tuning[6 - stringNumber]; // convert 6→0, 1→5
-    const [note, octaveStr] = openNote.match(/[A-G]#?/g)![0].split(/(\d)/).filter(Boolean);
-    const octave = parseInt(openNote.replace(/[^0-9]/g, ''), 10);
+  getNoteAt(stringNumber: number, fret: number, accidental: Accidental = 'sharp'): string {
+    return this.toName(this.toPitch(this.tuning[stringNumber - 1]) + fret, accidental);
+  }
 
-    const startIndex = this.chromatic.indexOf(note);
-    const newIndex = (startIndex + fret) % 12;
-    const octaveShift = Math.floor((startIndex + fret) / 12);
+  /** True when both names sound the same, e.g. "A#3" and "Bb3". */
+  isSamePitch(a: string, b: string): boolean {
+    return this.toPitch(a) === this.toPitch(b);
+  }
 
-    return `${this.chromatic[newIndex]}${octave + octaveShift}`;
+  /** Switches between the sharp and flat spelling; natural notes are returned as they are. */
+  respell(name: string): string {
+    if (!/[#b]/.test(name)) return name;
+    return this.toName(this.toPitch(name), name.includes('#') ? 'flat' : 'sharp');
   }
 
   getFretboard(maxFret = 12) {
     const result: { string: number; fret: number; note: string }[] = [];
 
-    for (let string = 6; string >= 1; string--) {
+    for (let string = 1; string <= 6; string++) {
       for (let fret = 0; fret <= maxFret; fret++) {
         result.push({
           string,
@@ -36,5 +41,19 @@ export class FretboardService {
     }
 
     return result;
+  }
+
+  /** Semitones above C0. Flats and sharps may cross the octave: "Cb4" is "B3". */
+  private toPitch(name: string): number {
+    const match = /^([A-G])([#b]?)(\d)$/.exec(name);
+    if (!match) throw new Error(`Invalid note name: "${name}"`);
+
+    const [, letter, accidental, octave] = match;
+    const shift = accidental === '#' ? 1 : accidental === 'b' ? -1 : 0;
+    return Number(octave) * 12 + this.noteNames.sharp.indexOf(letter) + shift;
+  }
+
+  private toName(pitch: number, accidental: Accidental): string {
+    return `${this.noteNames[accidental][pitch % 12]}${Math.floor(pitch / 12)}`;
   }
 }

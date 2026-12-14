@@ -13,14 +13,16 @@ export class FretboardComponent {
   @Input() highlightNote?: string;
   @Output() positionSelected = new EventEmitter<{ string: number; fret: number }>();
 
-  strings = [6, 5, 4, 3, 2, 1];
+  // Standard tab order: high E on top, low E at the bottom
+  strings = [1, 2, 3, 4, 5, 6];
+  stringLabels = ['e', 'B', 'G', 'D', 'A', 'E'];
   frets = Array.from({ length: 13 }, (_, i) => i);
 
   constructor(private fb: FretboardService) {}
 
   isHighlighted(string: number, fret: number): boolean {
     if (!this.highlightNote) return false;
-    return this.fb.getNoteAt(string, fret) === this.highlightNote;
+    return this.fb.isSamePitch(this.fb.getNoteAt(string, fret), this.highlightNote);
   }
 
   select(string: number, fret: number) {

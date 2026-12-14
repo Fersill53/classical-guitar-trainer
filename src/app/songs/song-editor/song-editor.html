@@ -1,1 +1,119 @@
-<p>song-editor works!</p>
+<h1>{{ isNew ? 'New song' : 'Edit song' }}</h1>
+
+<div class="details">
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput required [(ngModel)]="song.title" />
+    <mat-error>Enter a title</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Composer</mat-label>
+    <input matInput [(ngModel)]="song.composer" />
+  </mat-form-field>
+</div>
+
+@if (activeSection; as active) {
+  <div class="fretboard-header">
+    <p>
+      Click a fret to add a note to <strong>{{ active.name || 'the selected section' }}</strong>
+    </p>
+
+    <mat-button-toggle-group [(ngModel)]="accidental" aria-label="Spell new notes with">
+      <mat-button-toggle value="sharp">♯ Sharps</mat-button-toggle>
+      <mat-button-toggle value="flat">♭ Flats</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <app-fretboard (positionSelected)="addNote($event)" />
+}
+
+@for (section of song.sections; track section.id) {
+  <section
+    class="section"
+    [class.active]="section === activeSection"
+    (click)="activeSection = section"
+    (focusin)="activeSection = section"
+  >
+    <div class="section-header">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Section name</mat-label>
+        <input matInput [(ngModel)]="section.name" />
+      </mat-form-field>
+
+      <button
+        mat-button
+        type="button"
+        (click)="removeSection(section); $event.stopPropagation()"
+      >
+        <mat-icon>delete</mat-icon>
+        Delete section
+      </button>
+    </div>
+
+    <div
+      class="notes"
+      cdkDropList
+      cdkDropListOrientation="mixed"
+      (cdkDropListDropped)="moveNote(section, $event)"
+    >
+      @for (note of section.notes; track note.id) {
+        <div class="note" cdkDrag>
+          <div class="note-header">
+            <mat-icon cdkDragHandle class="handle" title="Drag to reorder">drag_indicator</mat-icon>
+
+            @if (respelled(note) !== note.name) {
+              <button
+                type="button"
+                class="note-name"
+                [title]="'Switch to ' + respelled(note)"
+                (click)="note.name = respelled(note)"
+              >
+                {{ note.name }}
+              </button>
+            } @else {
+              <span class="note-name">{{ note.name }}</span>
+            }
+
+            <button
+              type="button"
+              class="remove"
+              [attr.aria-label]="'Remove ' + note.name"
+              (click)="removeNote(section, note)"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+
+          <span class="position">String {{ note.string }}, fret {{ note.fret }}</span>
+
+          @if (note.fret === 0) {
+            <span class="finger">Open string</span>
+          } @else {
+            <label class="finger">
+              Finger
+              <select [(ngModel)]="note.finger">
+                <option [ngValue]="undefined">–</option>
+                @for (finger of fingers; track finger) {
+                  <option [ngValue]="finger">{{ finger }}</option>
+                }
+              </select>
+            </label>
+          }
+        </div>
+      } @empty {
+        <p class="empty">No notes yet.</p>
+      }
+    </div>
+  </section>
+}
+
+<button mat-stroked-button type="button" (click)="addSection()">
+  <mat-icon>add</mat-icon>
+  Add section
+</button>
+
+<div class="actions">
+  <a mat-button routerLink="/songs">Cancel</a>
+  <button mat-flat-button type="button" [disabled]="!canSave" (click)="save()">Save song</button>
+</div>
