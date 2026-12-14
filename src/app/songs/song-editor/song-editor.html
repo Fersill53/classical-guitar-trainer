@@ -58,7 +58,7 @@
       (cdkDropListDropped)="moveNote(section, $event)"
     >
       @for (note of section.notes; track note.id) {
-        <div class="note" cdkDrag>
+        <div class="note" [class.with-previous]="!$first && note.withPrevious" cdkDrag>
           <div class="note-header">
             <mat-icon cdkDragHandle class="handle" title="Drag to reorder">drag_indicator</mat-icon>
 
@@ -85,7 +85,18 @@
             </button>
           </div>
 
-          <span class="position">String {{ note.string }}, fret {{ note.fret }}</span>
+          <select
+            class="position"
+            [attr.aria-label]="'Position of ' + note.name"
+            [ngModel]="note.string"
+            (ngModelChange)="moveToString(note, $event)"
+          >
+            @for (position of positions(note); track position.string) {
+              <option [ngValue]="position.string">
+                String {{ position.string }}, fret {{ position.fret }}
+              </option>
+            }
+          </select>
 
           @if (note.fret === 0) {
             <span class="finger">Open string</span>
@@ -98,6 +109,13 @@
                   <option [ngValue]="finger">{{ finger }}</option>
                 }
               </select>
+            </label>
+          }
+
+          @if (!$first) {
+            <label class="chord">
+              <input type="checkbox" [(ngModel)]="note.withPrevious" />
+              With previous
             </label>
           }
         </div>

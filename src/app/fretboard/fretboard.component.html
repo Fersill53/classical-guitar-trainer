@@ -1,5 +1,5 @@
 <div class="fretboard">
-  <div class="string-row" *ngFor="let string of strings">
+  <div class="string-row" *ngFor="let string of strings" [style.--frets]="frets.length">
     <span class="string-label">{{ stringLabels[string - 1] }}</span>
     <div
       class="fret"
@@ -8,6 +8,7 @@
       (click)="select(string, fret)"
     >
       <span class="fret-number" *ngIf="string === 1">{{ fret }}</span>
+      <span class="marker" *ngFor="let marker of markersAt(string, fret)">{{ marker.finger }}</span>
     </div>
   </div>
 </div>

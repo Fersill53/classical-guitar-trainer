@@ -63,6 +63,24 @@ app-fretboard + .section {
   cursor: default;
 }
 
+// Looks joined to the note before it
+.with-previous {
+  margin-left: -9px;
+  border-left-style: dashed;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.chord {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  input {
+    margin: 0;
+  }
+}
+
 .note-header {
   display: flex;
   align-items: center;

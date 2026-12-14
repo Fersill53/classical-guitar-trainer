@@ -1,1 +1,156 @@
-<p>song-viewer works!</p>
+@if (song(); as song) {
+  <div class="page-header">
+    <div>
+      <h1>{{ song.title }}</h1>
+      <p class="composer">{{ song.composer || 'Unknown composer' }}</p>
+    </div>
+
+    <div class="page-actions">
+      <input
+        #file
+        type="file"
+        hidden
+        multiple
+        [accept]="sheetService.accept"
+        (change)="addSheets(file)"
+      />
+      <button mat-button type="button" (click)="file.click()">
+        <mat-icon>upload_file</mat-icon>
+        Add sheet music
+      </button>
+      @if (sheets().length > 0) {
+        <button mat-button type="button" [disabled]="!!reading()" (click)="readNotes()">
+          <mat-icon>auto_awesome</mat-icon>
+          Read notes
+        </button>
+      }
+      <a mat-button [routerLink]="['/songs', song.id, 'edit']">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </a>
+    </div>
+  </div>
+
+  @if (sheetError()) {
+    <p class="error" role="alert">{{ sheetError() }}</p>
+  }
+
+  @if (reading()) {
+    <div class="notices" role="status">
+      <strong>{{ reading() }}</strong>
+      <p>This can take a few minutes per page. Stay on this page until it's done.</p>
+      <mat-progress-bar mode="indeterminate" />
+    </div>
+  }
+
+  @if (readError()) {
+    <p class="error" role="alert">{{ readError() }}</p>
+  }
+
+  @if (notices().length > 0) {
+    <div class="notices" role="status">
+      <strong>About this import</strong>
+      <ul>
+        @for (notice of notices(); track $index) {
+          <li>{{ notice }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (current(); as step) {
+    <div class="player">
+      <button mat-stroked-button type="button" [disabled]="index() === 0" (click)="previous()">
+        <mat-icon>chevron_left</mat-icon>
+        Previous
+      </button>
+
+      <div class="current" aria-live="polite">
+        <strong class="name" [class.chord]="step.length > 1">{{ names(step) }}</strong>
+        @if (step.length > 1) {
+          <span>{{ step.length }} notes together</span>
+        } @else {
+          <span>
+            String {{ step[0].string }},
+            @if (step[0].fret === 0) {
+              open
+            } @else {
+              fret {{ step[0].fret }}@if (step[0].finger) {, finger {{ step[0].finger }}}
+            }
+          </span>
+        }
+        <span class="progress">Step {{ index() + 1 }} of {{ steps().length }}</span>
+      </div>
+
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="index() === steps().length - 1"
+        (click)="next()"
+      >
+        Next
+        <mat-icon iconPositionEnd>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <app-fretboard [markers]="step" [lastFret]="lastFret()" />
+
+    @for (section of sections(); track section.id) {
+      <section>
+        <h2>{{ section.name || 'Untitled section' }}</h2>
+
+        <div class="notes">
+          @for (item of section.steps; track item) {
+            <button
+              type="button"
+              class="note"
+              [class.active]="item === step"
+              [attr.aria-current]="item === step ? 'step' : null"
+              (click)="select(item)"
+            >
+              {{ names(item) }}
+            </button>
+          } @empty {
+            <p class="empty">No notes in this section.</p>
+          }
+        </div>
+      </section>
+    }
+  } @else if (!reading()) {
+    <p class="empty">
+      This song has no notes yet.
+      @if (sheets().length > 0) {
+        Choose Read notes to get them from the picture, or Edit to add them yourself.
+      } @else {
+        Choose Edit to add some.
+      }
+    </p>
+  }
+
+  @for (sheet of sheets(); track sheet.id) {
+    <section>
+      <div class="sheet-header">
+        <h2>{{ sheet.name }}</h2>
+        <a mat-button [href]="sheet.url" target="_blank">
+          <mat-icon>open_in_new</mat-icon>
+          Full size
+        </a>
+        <button
+          mat-button
+          type="button"
+          [attr.aria-label]="'Remove ' + sheet.name"
+          (click)="removeSheet(sheet)"
+        >
+          <mat-icon>delete</mat-icon>
+          Remove
+        </button>
+      </div>
+
+      @if (sheet.pdfUrl) {
+        <iframe class="sheet pdf" [src]="sheet.pdfUrl" [title]="sheet.name"></iframe>
+      } @else {
+        <img class="sheet" [src]="sheet.url" [alt]="sheet.name" />
+      }
+    </section>
+  }
+}

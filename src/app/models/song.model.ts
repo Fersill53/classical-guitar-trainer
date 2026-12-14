@@ -20,4 +20,18 @@ export interface Note {
   string: number; // 1 = high E … 6 = low E
   fret: number; // 0 = open string
   finger?: Finger; // left out until a finger is chosen
+  withPrevious?: boolean; // part of a chord: played together with the note before it
+}
+
+/** Groups notes into what is played at the same time: single notes and chords. */
+export function toSteps(notes: Note[]): Note[][] {
+  const steps: Note[][] = [];
+  for (const note of notes) {
+    if (note.withPrevious && steps.length > 0) {
+      steps[steps.length - 1].push(note);
+    } else {
+      steps.push([note]);
+    }
+  }
+  return steps;
 }

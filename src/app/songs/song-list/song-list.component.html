@@ -1,10 +1,19 @@
 <div class="page-header">
   <h1>My Songs</h1>
-  <a mat-flat-button routerLink="/songs/new">
-    <mat-icon>add</mat-icon>
-    New song
-  </a>
+  <div class="page-actions">
+    <input #file type="file" hidden multiple [accept]="accept" (change)="upload(file)" />
+    <button mat-stroked-button type="button" (click)="file.click()">
+      <mat-icon>upload_file</mat-icon>
+      Upload song
+    </button>
+    <a mat-flat-button routerLink="/songs/new">
+      <mat-icon>add</mat-icon>
+      New song
+    </a>
+  </div>
 </div>
+
+<p *ngIf="uploadError()" class="error" role="alert">{{ uploadError() }}</p>
 
 <div *ngIf="songs.length === 0" class="empty">
   <p>No songs found.</p>
